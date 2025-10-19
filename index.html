@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aishik Dalui — Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1220;--muted:#98a0b3;--accent:#7c3aed;--glass:rgba(255,255,255,0.04);
+      --text:#e6eef8;--card-variant:#071227;--card-border-gradient:linear-gradient(135deg,#7c3aed,#3b82f6);
+    }
+
+    /* light theme overrides */
+    
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--text);background:linear-gradient(180deg,var(--bg) 0%, #071829 60%);-webkit-font-smoothing:antialiased}
+    .container{max-width:1000px;margin:28px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:var(--card-border-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+    nav{display:flex;gap:8px;align-items:center}
+    .nav-btn{background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .nav-btn.active{background:var(--card-border-gradient);color:white;border:none}
+
+    .theme-toggle{margin-left:8px;padding:8px 10px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--muted)}
+
+    main{display:grid;grid-template-columns:1fr;gap:20px;margin-top:18px}
+
+    /* card base with highlighted gradient border */
+    .card{position:relative;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 22px rgba(2,6,23,0.55);border-image:var(--card-border-gradient) 1;border-image-slice:1}
+    /* subtle inner variant for light theme */
+    [data-theme="light"] .card{box-shadow:0 6px 18px rgba(14,20,40,0.04)}
+
+    /* projects use slightly different style but keep gradient border */
+    .project{padding:14px;border-radius:12px;background:var(--card-variant);border:2px solid transparent;border-image:var(--card-border-gradient) 1;border-image-slice:1;box-shadow:0 8px 18px rgba(2,6,23,0.35)}
+
+    .profile{display:flex;gap:28px;align-items:center}
+    .avatar{width:130px;height:130px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,0.04);flex-shrink:0;background:#141923;display:grid;place-items:center}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .intro h1{margin:0;font-size:22px}
+    .muted{color:var(--muted);font-size:14px;margin-top:6px}
+    .summary{margin-top:18px;color:var(--text);line-height:1.5}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .skill{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);font-weight:600;font-size:13px}
+
+    .cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn.primary{background:var(--card-border-gradient);color:white}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(0,0,0,0.06)}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+    .project h3{margin:0 0 8px 0}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .meta{margin-top:10px;font-size:13px;color:var(--muted)}
+
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* helper */
+    .links{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+    /* hidden pages */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* small interactive styles */
+    a.icon-link{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;text-decoration:none;color:inherit}
+
+    /* Mobile responsiveness */
+    @media (max-width:780px){
+      .container{padding:12px;margin:12px}
+      .profile{flex-direction:column;align-items:center;text-align:center;gap:12px}
+      .intro{width:100%}
+      .avatar{width:110px;height:110px}
+      .cta .btn{flex:1;min-width:150px}
+      header{flex-direction:column;align-items:flex-start;gap:10px}
+    }
+
+    @media (max-width:420px){
+      .avatar{width:100px;height:100px}
+      .intro h1{font-size:20px}
+      .skills{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="root">
+    <header>
+      <div class="brand">
+        <div class="logo">AD</div>
+        <div>
+          <div style="font-weight:800">Aishik Dalui</div>
+          <div class="muted">Software Engineer — React Native & Mobile</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-target="home">Home</button>
+        <button class="nav-btn" data-target="about">About / Projects</button>
+        
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="card page active">
+        <div class="profile">
+          <div class="avatar">
+            <!-- Replace the src below with your personal image path or URL -->
+            <img src="me/Aishik_img.jpeg" alt="Aishik Dalui" id="profileImage"/>
+          </div>
+          <div class="intro">
+            <h1>Aishik Dalui</h1>
+            <div class="muted">Software Engineer — Mantra Labs(May-2024 to Present)</div>
+            <div class="muted">B.Tech (Electronics & Communication) — Narula Institute of Technology</div>
+            <div class="muted">Email: aishikdalui@gmail.com  •  Phone: +91 8167278091</div>
+            <div class="muted" style="margin-top:6px">LinkedIn: <a href="https://www.linkedin.com/in/aishik-dalui-309222236/" target="_blank">linkedin.com/in/aishik-dalui-309222236</a></div>
+            <p class="summary">Experienced React Native developer with a strong background in building cross-platform mobile apps, optimizing performance, and improving UX. Worked on large-scale products such as Connect2Clinic (OPD management), contributed to the Expo ecosystem with a VS Code extension, and led prompts & low-code efforts for an eSIM platform (ZetSim). Focused on building reliable, maintainable mobile experiences and integrating AI-assisted workflows into products.</p>
+
+            <div class="skills" aria-label="skills">
+              <!-- Primary technical skills (from resume) -->
+              <div class="skill">JavaScript (ES6+)</div>
+              <div class="skill">React Native</div>
+              <div class="skill">React</div>
+              <div class="skill">Redux Toolkit</div>
+              <div class="skill">Reanimated</div>
+              <div class="skill">UI / UX</div>
+              <div class="skill">Mobile Performance</div>
+              <div class="skill">CI / CD</div>
+            </div>
+
+            <div class="skills" style="margin-top:10px">
+              <!-- Modern AI skills requested by user -->
+              <div class="skill">Tokenization</div>
+              <div class="skill">Agents</div>
+              <div class="skill">RAG (Retrieval-Augmented Generation)</div>
+              <div class="skill">Vector DBs</div>
+              <div class="skill">Deploying scalable AI apps</div>
+              <div class="skill">Complete AI</div>
+            </div>
+
+            <div class="cta">
+              <a id="chatLink" class="btn primary" href="https://huggingface.co/spaces/aforaishik/resume_agent" target="_blank">Chat with me</a>
+              <a id="mediumLink" class="btn ghost" href="https://medium.com/@aishikdalui" target="_blank">Read my Medium</a>
+              <a id="githubLink" class="btn ghost" href="https://github.com/AishikDalui" target="_blank">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT / PROJECTS -->
+      <section id="about" class="card page">
+        <h2>About & Projects</h2>
+         <p class="muted">Experience — AI Engineer and  Hybrid Mobile App Developer at Mantra Labs (2024 to Present)</p>
+        <p class="muted">Education — Narula Institute Of Technology (B.Tech, Electronics & Communication), CGPA: 8.48 (2019–2023). Technical focus on mobile development, React Native, and developer tooling.</p>
+
+        <div class="projects-grid">
+          <article class="project">
+            <h3>ZetSim — Digital eSIM platform</h3>
+            <p>Role: Lead Prompt Engineer</p>
+            <p>Summary: ZetSim is an online digital eSIM platform built as a low-code / no-code product using Shopify as the backend storefront / management layer. As Lead Prompt Engineer, responsibilities included crafting reliable prompts for AI-assisted flows, designing agent orchestration, and making integrations that allowed non-technical users to configure cellular eSIM products and support flows.</p>
+            <div class="meta">Key highlights: low-code / no-code UX, Shopify integration, AI-assisted provisioning flows, product & prompt ownership.</div>
+          </article>
+
+          <article class="project">
+            <h3>Connect2Clinic — Doctor management app</h3>
+            <p>Contributed to an OPD practice management platform: tele-consult scheduling, secure video calls, smart eRx, payments, queue & walk-in management, WhatsApp booking, automated notifications, and appointment analytics. Implemented MMKV-backed login and clinic/API caching to reduce load times and improve UX.</p>
+            <div class="meta">Delivered features that improved performance and achieved 1L+ downloads with a 4.6★ rating on Play & App Store.</div>
+          </article>
+
+          <article class="project">
+            <h3>Expo — VS Code extension (open-source)</h3>
+            <p>Built a VS Code extension for auto-generating React Native (Expo) snippets; achieved 2,000+ installs and streamlined RN developer workflows.</p>
+            <div class="meta">Open-source contribution; improves DX for React Native developers.</div>
+          </article>
+
+          <article class="project">
+            <h3>Other / Certifications</h3>
+            <p>React Native Mobile App Development (CLI) — certification and additional references available on request.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="links">
+            <a class="chip" href="https://www.linkedin.com/in/aishik-dalui-309222236/" target="_blank">LinkedIn</a>
+            <a class="chip" href="https://github.com/AishikDalui" target="_blank">GitHub</a>
+            <a class="chip" href="https://medium.com/@aishikdalui" target="_blank">Medium</a>
+          </div>
+          <!-- <div class="muted">Want changes? Edit links and image in the top comment of this file.</div> -->
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Built with care • Aishik Dalui • Email: aishikdalui@gmail.com</div>
+    </footer>
+  </div>
+
+  <script>
+    // Small SPA navigation between 'home' and 'about' sections
+    document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.target;
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+    }));
+
+    // Theme handling: prefer system, allow manual toggle
+    (function(){
+      const root = document.documentElement; const stored = localStorage.getItem('theme');
+      if(stored){ root.setAttribute('data-theme', stored); }
+      else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){ root.setAttribute('data-theme','light'); }
+      // toggle button
+      const t = document.getElementById('themeToggle');
+      t.addEventListener('click', ()=>{
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'light' ? '' : 'light';
+        if(next) document.documentElement.setAttribute('data-theme', next); else document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', next);
+      });
+    })();
+
+    // If any link is still a placeholder '#', show friendly alert instead of navigating
+    ['chatLink','mediumLink','githubLink'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      const href = el.getAttribute('href');
+      if(href === '#'){
+        el.addEventListener('click', (e)=>{ e.preventDefault(); alert('Link not set. Please replace the placeholder in the HTML.'); });
+      }
+    });
+
+    // Safe image fallback
+    const img = document.getElementById('profileImage');
+    if(img){
+      img.onerror = function(){
+        const parent = img.parentElement;
+        parent.innerHTML = '<div style="width:100%;height:100%;display:grid;place-items:center;color:var(--text);font-weight:800;font-size:28px">AD</div>';
+      }
+    }
+  </script>
+
+  <!--
+    Instructions:
+    1) Replace IMAGE_PATH.jpg with the path or URL to your profile picture.
+    2) Links are already set to your provided URLs.
+    3) This file includes a light/dark theme toggle (top-right) and responsive layout for mobile.
+
+    Visual changes made:
+    - Gradient blue-violet borders on cards & projects
+    - Increased gap between avatar and summary
+    - Light / dark mode support + manual toggle
+    - Mobile responsive adjustments
+  -->
+
+</body>
+</html>
